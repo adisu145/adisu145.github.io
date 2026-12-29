@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>የሞባይል ጥገና መማሪያ</title>
+<title>Adisu Mobile Service</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#0d5c46">
@@ -34,14 +34,18 @@ li{margin-bottom:8px}
 .tile{text-align:left;white-space:normal;padding:14px;border-radius:16px;min-height:124px;border-top:4px solid var(--c)}
 .tile i{display:block;font-style:normal;font-size:2rem}.tile b{display:block;line-height:1.35}.tile small{color:var(--mute)}
 .wide{width:100%;margin-top:12px}
+.lang{float:right;background:#f3cf7a;color:#14241f;border:0;border-radius:99px;font-weight:700}
+.art{clear:both}.hero h1{text-align:center}.hero p{text-align:center}
+.tile{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,var(--card)),var(--card));box-shadow:0 4px 12px #0002}
+.tile i{width:54px;height:54px;border-radius:16px;background:var(--card);display:grid;place-items:center;margin-bottom:8px}
 </style>
 </head>
 <body>
 <main id="app"></main>
 <script>
-const C=["ባትሪና ቻርጅ","ስክሪን","ውሃ የገባበት","ሶፍትዌር","ሃርድዌር","መሣሪያዎች","የስህተት ምልክቶች"];
+const AC=["ባትሪና ቻርጅ","ስክሪን","ውሃ የገባበት","ሶፍትዌር","ሃርድዌር","መሣሪያዎች","የስህተት ምልክቶች"];
 // [ምድብ, ርዕስ, ምልክት, ምክንያት, ደረጃዎች, ጥንቃቄ]
-const L=[
+const AL=[
 [0,"ስልክ አይሞላም","ቻርጀር ሲሰካ ምንም ምላሽ የለም።","የተበላሸ ገመድ ወይም ቻርጀር፣ የቆሸሸ ወይም የተበላሸ ፖርት፣ የደከመ ባትሪ።",["በሌላ ገመድና ቻርጀር ሞክር።","ስልኩን አጥፍተህ ፖርቱን በእንጨት ስቲኪኒ በቀስታ አጽዳ።","ፖርቱ የላላ ወይም የታጠፈ ፒን እንዳለው እይ።","በዩኤስቢ መለኪያ (USB tester) ኃይል እንደሚገባ ፈትሽ።","ካልተስተካከለ ቻርጅ ፖርቱን፣ ከዚያ ባትሪውን ፈትሽ።"],"ፖርቱ ውስጥ ብረት አታስገባ፤ አጭር ዑደት ይፈጥራል።"],
 [0,"ባትሪ ቶሎ ያልቃል","ሙሉ የሞላ ባትሪ በጥቂት ሰዓት ያልቃል።","ኃይል የሚበሉ አፖች፣ ብሩህ ስክሪን ወይም ያረጀ ባትሪ።",["በSettings ውስጥ Battery ገብተህ ብዙ የሚበላውን አፕ እይ።","ብሩህነትን ቀንስ፤ ሲስተሙንና አፖችን አዘምን።","ባትሪው ካበጠ ወይም ስልኩ በድንገት ከጠፋ ባትሪውን ቀይር።"],"ያበጠ ባትሪን አትጫን፣ አትውጋ፣ አትሙላ።"],
 [1,"የተሰበረ ስክሪን መቀየር","ስክሪኑ ተሰንጥቋል ወይም ንክኪ አይሰራም።","መውደቅ ወይም ከባድ ጫና።",["ከመጀመርህ በፊት የስልኩን ሞዴል አረጋግጠህ ትክክለኛ ስክሪን አምጣ።","ስልኩን አጥፍተህ ሲም ትሪውን አውጣ።","ማጣበቂያውን በዝቅተኛ ሙቀት አለስልሰህ በፕላስቲክ መክፈቻ ክፈት።","የባትሪውን ማገናኛ መጀመሪያ ንቀል።","አዲሱን ስክሪን ከማጣበቅህ በፊት ሰክተህ ሞክር።"],"ፍሌክስ ገመዶችን አትሳብ፤ ባትሪውን አታሙቅ።"],
@@ -63,29 +67,37 @@ const L=[
 [6,"ንክኪ ራሱ ይነካል","ሳይነካ አፖች ይከፈታሉ።","የተሰነጠቀ ስክሪን፣ እርጥበት ወይም መጥፎ ቻርጀር።",["ቻርጀሩን ንቀል።","ስክሪኑንና መከላከያውን አጽዳ ወይም አውልቅ።","ከቀጠለ ስክሪኑን ፈትሽ።"],"ውሃ ከገባ ስልኩን ወዲያው አጥፋ።"],
 [6,"Insufficient storage ይላል","አፕ መጫን ወይም ፎቶ ማንሳት አይቻልም።","ማከማቻው ሞልቷል።",["Settings ውስጥ Storage ክፈት።","የማይፈለጉ ፋይሎችን ከደንበኛው ጋር ምረጥ።","ፎቶዎችን ወደ ሌላ ቦታ ቅዳ።"],"ያለ ፈቃድ ምንም አታጥፋ።"]
 ];
+const EN=[["Phone won't charge", "No response when plugged in.", "Bad cable or charger, dirty or damaged port, weak battery.", "Try another cable and charger.|Power off and gently clean the port with a wooden pick.|Look for loose or bent pins.|Check current with a USB tester.|Then test the charging port and battery.", "Never put metal in the port."], ["Battery drains fast", "A full battery lasts only a few hours.", "Heavy apps, bright screen or old battery.", "Check Settings > Battery.|Lower brightness and update apps.|Replace a swollen or failing battery.", "Do not press, puncture or charge a swollen battery."], ["Replacing a broken screen", "Cracked screen or dead touch.", "Drop or heavy pressure.", "Confirm the model and get the right screen.|Power off and remove the SIM tray.|Soften adhesive with low heat and open with a plastic tool.|Disconnect the battery first.|Test the new screen before gluing.", "Do not pull flex cables or overheat the battery."], ["Black screen but phone works", "Sound and vibration, no picture.", "Loose connector or broken screen.", "Force restart.|Disconnect battery and reseat the screen connector.|Test with a known good screen.", "Disconnect the battery before touching connectors."], ["Water damage first aid", "Phone fell into water.", "Water and minerals cause shorts and corrosion.", "Power off at once; do not turn on.|Remove the SIM tray and wipe outside.|Open quickly and disconnect the battery.|Clean the board with 90%+ isopropyl alcohol and dry.", "Do not charge or use a hair dryer. Rice will not dry the inside."], ["Phone is slow", "Apps open slowly or freeze.", "Full storage or heavy apps.", "Restart.|Keep at least 10% storage free.|Remove unused apps and update the rest.", "Ask the customer before deleting anything."], ["Stuck on logo", "Does not get past the logo.", "Bad update, app or full storage.", "Charge the battery.|Try Safe mode or Recovery mode.|Clear cache if the option exists.|Factory reset as a last option.", "Reset erases data; get permission. The account password will be needed."], ["Speaker not working", "No sound or crackling.", "Dirt, settings or a bad speaker.", "Check volume and Bluetooth.|Brush the grille gently.|Check the connector or replace the speaker.", "Do not insert needles."], ["SIM not detected", "No SIM or no network.", "Loose or dirty SIM, damaged tray.", "Wipe and reinsert the SIM.|Swap test with another phone and SIM.|Toggle Airplane mode or reset network settings.|Inspect the holder pins.", "Do not force bent pins."], ["Basic tools", "What you need before repairing.", "The right tools reduce damage.", "Small screwdrivers and plastic openers.|Tweezers and a magnetic mat.|Multimeter and USB tester.|Heat station and isopropyl alcohol.", "Note where each screw length goes."], ["Receiving a customer's phone", "Avoid disputes later.", "Existing damage must be recorded.", "Test camera, sound and touch with the customer.|Note scratches and cracks.|State price and time; remind them to back up.", "Do not open photos or messages without permission."], ["Hot while charging", "Gets very hot on the charger.", "Wrong charger, bad battery or a board short.", "Unplug and keep away from cloth and sun.|Try a good compatible charger.|Check for battery swelling.|If hot when unplugged, have the board tested.", "If there is smoke or odd smell, stop and move it from anything flammable."], ["Microphone not working", "Callers cannot hear you.", "Blocked hole, app permission or bad mic.", "Test with a voice recorder.|Brush the mic hole.|Check Microphone permission.|Check the connector and mic.", "No needles in the hole."], ["Camera won't open", "Black image or camera error.", "Software, loose connector or bad camera.", "Restart.|Clear camera app cache.|Disconnect battery and reseat the camera.|Test with a good camera.", "Do not touch the lens."], ["Power button not working", "No response when pressed.", "Dirt, bad button or flex.", "Plug in a charger and watch.|Brush around the button.|Test the flex with a multimeter; replace if bad.", "Do not pull the flex hard."], ["Wi-Fi won't connect", "No networks or cannot connect.", "Wrong password, settings or antenna.", "Restart phone and router.|Forget the network and rejoin.|Reset network settings.|If opened before, check the antenna cable.", "A reset erases saved passwords."], ["Know the phone parts", "Before opening a phone.", "Layout differs by model.", "Find the battery.|Find the main board.|Find the charging board and flex cables.|Take a photo before disconnecting.", "Disconnect the battery first."], ["Phone keeps restarting", "Reboots again and again.", "App, battery, stuck button or board.", "Check the power button.|Try Safe mode; if it stops, it is an app.|Otherwise test the battery.", "Back up data first."], ["Ghost touch", "Apps open without touching.", "Cracked screen, moisture or bad charger.", "Unplug the charger.|Clean the screen or remove the protector.|If it continues, test the screen.", "If water got in, power off at once."], ["Insufficient storage", "Cannot install apps or take photos.", "Storage is full.", "Open Settings > Storage.|Choose unwanted files with the customer.|Copy photos elsewhere.", "Delete nothing without permission."]];
+let lang="am",C,L;try{lang=localStorage.getItem("lang")||"am"}catch(e){}
+const T=(a,e)=>lang==="en"?e:a;
+function load(){document.documentElement.lang=lang;C=T(AC,["Battery & Charging","Screen","Water Damage","Software","Hardware","Tools","Symptoms"]);
+L=AL.map((l,i)=>lang==="en"?[l[0],EN[i][0],EN[i][1],EN[i][2],EN[i][3].split("|"),EN[i][4]]:l)}
+load();
+function toggle(){const b=el("button",T("English","አማርኛ"),"lang");b.onclick=()=>{lang=T("en","am");try{localStorage.setItem("lang",lang)}catch(e){}load();route()};return b}
 let cat=-1,q="",fav=false,S=new Set();
 try{S=new Set(JSON.parse(localStorage.getItem("fav"))||[])}catch(e){}
 const app=document.getElementById("app");
 const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+function art(){const d=el("div","","art");d.innerHTML=`<svg viewBox="0 0 320 130" width="100%" aria-hidden="true"><circle cx="160" cy="65" r="62" fill="#fff" opacity=".07"/><path d="M20 30H80L105 55M20 100H70L105 80M300 25H245L215 55M300 105H250L215 80" stroke="#5fd0ab" stroke-width="2" fill="none" opacity=".7"/><g fill="#f3cf7a"><circle cx="20" cy="30" r="5"/><circle cx="20" cy="100" r="5"/><circle cx="300" cy="25" r="5"/><circle cx="300" cy="105" r="5"/></g><rect x="125" y="8" width="70" height="115" rx="12" fill="#eef3f1"/><rect x="131" y="20" width="58" height="88" rx="4" fill="#0b4a38"/><path d="M164 34L145 68H158L153 94L176 56H162Z" fill="#f3cf7a"/><path d="M225 95L262 58a16 16 0 1 0-10-10L215 85Z" fill="#e0712f"/></svg>`;return d}
 function home(){
  const hero=el("div","","hero"),s=el("input"),body=el("div");
- s.type="search";s.placeholder="🔍 ችግር ፈልግ...";s.setAttribute("aria-label","ችግር ፈልግ");s.value=q;
- hero.append(el("h1","የሞባይል ጥገና መማሪያ"),el("p","ችግሩን ምረጥ፣ ደረጃ በደረጃ ጠግን"),s);
+ s.type="search";s.placeholder=T("🔍 ችግር ፈልግ...","🔍 Search a problem...");s.setAttribute("aria-label","ችግር ፈልግ");s.value=q;
+ hero.append(toggle(),art(),el("h1","Adisu Mobile Service"),el("p",T("ችግሩን ምረጥ፣ ደረጃ በደረጃ ጠግን","Pick a problem, fix it step by step")),s);
  const icon=["🔋","📱","💧","⚙️","🔧","🧰","⚠️"],col=["#e0712f","#2f7fd1","#14a39a","#7a62d3","#c99a16","#c8507c","#c0392b"];
  const draw=()=>{body.replaceChildren();
   if(!q&&!fav&&cat<0){
-   body.append(el("h2","ምድቦች"));const g=el("div","","grid");
+   body.append(el("h2",T("ምድቦች","Categories")));const g=el("div","","grid");
    C.forEach((name,i)=>{const b=el("button","","tile");b.style.setProperty("--c",col[i]);
-    b.append(el("i",icon[i]),el("b",name),el("small",L.filter(l=>l[0]===i).length+" ትምህርት"));
+    b.append(el("i",icon[i]),el("b",name),el("small",L.filter(l=>l[0]===i).length+T(" ትምህርት"," lessons")));
     b.onclick=()=>{cat=i;draw()};g.append(b)});
-   const f=el("button","★ ተወዳጅ ትምህርቶች","wide");f.onclick=()=>{fav=true;draw()};body.append(g,f);return}
-  const back=el("button","‹ ምድቦች");back.onclick=()=>{cat=-1;fav=false;q=s.value="";draw()};
-  body.append(el("h2",q?"የፍለጋ ውጤት":fav?"ተወዳጅ":C[cat]),back);let n=0;
+   const f=el("button",T("★ ተወዳጅ ትምህርቶች","★ Favorites"),"wide");f.onclick=()=>{fav=true;draw()};body.append(g,f);return}
+  const back=el("button",T("‹ ምድቦች","‹ Categories"));back.onclick=()=>{cat=-1;fav=false;q=s.value="";draw()};
+  body.append(el("h2",q?T("የፍለጋ ውጤት","Results"):fav?T("ተወዳጅ","Favorites"):C[cat]),back);let n=0;
   L.forEach((l,i)=>{
    if(q){if(!(l[1]+l[2]+l[3]+C[l[0]]).toLowerCase().includes(q.toLowerCase()))return}
-   else if(fav?!S.has(l[1]):l[0]!==cat)return;
+   else if(fav?!S.has(AL[i][1]):l[0]!==cat)return;
    const b=el("button",l[1],"row");b.append(el("small",l[2]));b.onclick=()=>{location.hash="l"+i};body.append(b);n++});
-  if(!n)body.append(el("p",fav&&!q?"ትምህርት ከፍተህ ☆ ንካ፤ እዚህ ይቀመጣል።":"ምንም አልተገኘም። ሌላ ቃል ሞክር።"))};
+  if(!n)body.append(el("p",fav&&!q?T("ትምህርት ከፍተህ ☆ ንካ፤ እዚህ ይቀመጣል።","Open a lesson and tap ☆ to save it."):T("ምንም አልተገኘም። ሌላ ቃል ሞክር።","Nothing found. Try another word.")))};
  s.oninput=()=>{q=s.value.trim();draw()};
  app.replaceChildren(hero,body);draw();
 }
@@ -93,15 +105,15 @@ const box=(y,h,t,c)=>`<rect x="30" y="${y}" width="140" height="${h}" rx="8" fil
 const PIC={"የስልክ ክፍሎችን ማወቅ":`<rect x="20" y="5" width="160" height="300" rx="22" fill="none" stroke="currentColor" stroke-width="4"/>${box(20,70,"ዋና ቦርድ","#0d5c46")}${box(100,140,"ባትሪ","#a85a1c")}${box(250,42,"ቻርጅ ቦርድ","#2a6cb0")}`,
 "ስልክ አይሞላም":`<rect x="30" y="20" width="140" height="180" rx="20" fill="none" stroke="currentColor" stroke-width="4"/><rect x="70" y="170" width="60" height="18" rx="9" fill="#a85a1c"/><path d="M100 185L140 290" stroke="#b98218" stroke-width="8" stroke-linecap="round"/><text x="100" y="80" text-anchor="middle" fill="currentColor" font-size="14">አጥፋ፤ በእንጨት</text><text x="100" y="105" text-anchor="middle" fill="currentColor" font-size="14">በቀስታ አጽዳ</text>`};
 function lesson(i){
- const [c,t,sym,why,steps,warn]=L[i];
- const bar=el("div","","bar"),back=el("button","‹ ተመለስ"),star=el("button");
- const mark=()=>{star.textContent=S.has(t)?"★ ተወዳጅ ነው":"☆ ተወዳጅ አድርግ"};
+ const [c,t,sym,why,steps,warn]=L[i],k=AL[i][1];
+ const bar=el("div","","bar"),back=el("button",T("‹ ተመለስ","‹ Back")),star=el("button");
+ const mark=()=>{star.textContent=S.has(k)?T("★ ተወዳጅ ነው","★ Saved"):T("☆ ተወዳጅ አድርግ","☆ Save")};
  back.onclick=()=>{location.hash=""};
- star.onclick=()=>{S.has(t)?S.delete(t):S.add(t);mark();try{localStorage.setItem("fav",JSON.stringify([...S]))}catch(e){}};
+ star.onclick=()=>{S.has(k)?S.delete(k):S.add(k);mark();try{localStorage.setItem("fav",JSON.stringify([...S]))}catch(e){}};
  mark();bar.append(back,star);
  const ol=el("ol");steps.forEach(x=>ol.append(el("li",x)));
- app.replaceChildren(bar,el("h1",t),el("h2","ምልክቱ"),el("p",sym),el("h2","ምክንያቱ"),el("p",why),el("h2","ደረጃዎች"),ol,el("div","ጥንቃቄ፦ "+warn,"tip"));
- if(PIC[t]){const d=el("div");d.innerHTML=`<svg viewBox="0 0 200 310" width="200" role="img" aria-label="${t}" style="display:block;margin:12px auto">${PIC[t]}</svg>`;ol.before(d)}
+ app.replaceChildren(bar,el("h1",t),el("h2",T("ምልክቱ","Symptom")),el("p",sym),el("h2",T("ምክንያቱ","Cause")),el("p",why),el("h2",T("ደረጃዎች","Steps")),ol,el("div",T("ጥንቃቄ፦ ","Caution: ")+warn,"tip"));
+ if(PIC[k]){const d=el("div");d.innerHTML=`<svg viewBox="0 0 200 310" width="200" role="img" aria-label="${t}" style="display:block;margin:12px auto">${lang==="en"?PIC[k].replace("ዋና ቦርድ","Main board").replace("ባትሪ","Battery").replace("ቻርጅ ቦርድ","Charge board").replace("አጥፋ፤ በእንጨት","Power off,").replace("በቀስታ አጽዳ","clean gently"):PIC[k]}</svg>`;ol.before(d)}
  scrollTo(0,0);
 }
 function route(){const m=location.hash.match(/^#l(\d+)$/);m&&L[m[1]]?lesson(+m[1]):home()}
