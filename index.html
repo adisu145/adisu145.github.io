@@ -40,8 +40,8 @@ li{margin-bottom:8px}
 .tile i{width:54px;height:54px;border-radius:16px;background:var(--card);display:grid;place-items:center;margin-bottom:8px}
 /* Advanced premium polish */
 :root{--gold:#d6a83f}
-body{background:radial-gradient(circle at 50% -12%,#d9eee6 0,transparent 38%),var(--bg);padding-bottom:86px}
-main{padding:14px 16px 24px}
+body{background:radial-gradient(circle at 50% -12%,#d9eee6 0,transparent 38%),var(--bg);padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+main{padding:14px 16px calc(120px + env(safe-area-inset-bottom,0px))}
 .hero{position:relative;overflow:hidden;padding:22px 18px 20px;border:1px solid #ffffff24;box-shadow:0 14px 32px #07362a25;background:radial-gradient(circle at 82% 18%,#247b60 0,transparent 32%),linear-gradient(145deg,#0d624a,#063629 76%)}
 .hero:after{content:"ADVANCED MOBILE REPAIR ACADEMY";display:block;text-align:center;font-size:.62rem;letter-spacing:.13em;color:#f3cf7a;margin-top:12px;font-weight:800}
 .hero input{box-shadow:0 5px 16px #001b1425;border-radius:14px;padding:14px 16px}
@@ -170,30 +170,54 @@ const link=i=>{const b=btn((done.has(AL[i][1])?"✓ ":"")+L[i][1],()=>{location.
 function cleanup(){stops.forEach(f=>f());stops=[]}
 function page(title){app.replaceChildren(el("h1",title))}
 function academy(){page(T("የጥገና አካዳሚ","Repair Academy"));
+ const n=AL.filter(l=>done.has(l[1])).length,prog=el("progress");prog.max=AL.length;prog.value=n;
+ app.append(el("p",T("ከጀማሪ እስከ ባለሙያ ደረጃ በደረጃ ተማር።","Learn step by step, from beginner to advanced.")),el("p",T("የትምህርት እድገት","Learning progress")+": "+n+" / "+AL.length, "section-note"),prog);
  [0,1,2].forEach(n=>{app.append(el("h2",lvName(n)));L.forEach((l,i)=>{if(LV[i]===n)app.append(link(i))})})}
 function diagnosis(){page(T("ብልህ ምርመራ","Smart Diagnosis"));
  const P=[
- [T("አይሞላም","Won't charge"),T("በሌላ ቻርጀርና ገመድ ይሞላል?","Does it charge with another charger and cable?"),T("ችግሩ ቻርጀሩ ወይም ገመዱ ነው።","The charger or cable is the problem."),T("ፖርቱን፣ ከዚያ ባትሪውን ፈትሽ።","Check the port, then the battery."),0],
- [T("ስክሪን ጥቁር ነው","Black screen"),T("ሲደወል ድምፅ ወይም ንዝረት አለ?","Is there sound or vibration on a call?"),T("ስክሪኑ ወይም ማገናኛው ሊሆን ይችላል።","Likely the screen or its connector."),T("ቻርጅና ባትሪን ፈትሽ።","Check charging and battery."),3],
- [T("ይንቀረፈፋል ወይም ዳግም ይነሳል","Slow or restarting"),T("በSafe mode ችግሩ ይቆማል?","Does it stop in Safe mode?"),T("የተጫነ አፕ ነው።","An installed app is the cause."),T("ማከማቻ፣ ባትሪና ቁልፎችን ፈትሽ።","Check storage, battery and buttons."),17],
- [T("ድምፅ የለም","No sound"),T("በጆሮ ማዳመጫ ይሰማል?","Can you hear through earphones?"),T("ድምፅ ማጉያው ወይም ፍርግርጉ ነው።","The speaker or its grille."),T("የድምፅ ቅንብር፣ ብሉቱዝና ሶፍትዌር ፈትሽ።","Check volume, Bluetooth and software."),7]];
- const sel=(a)=>{const s=el("select");a.forEach((x,i)=>{const o=el("option",x);o.value=i;s.append(o)});return s};
- const brand=sel(["Samsung","Tecno","Infinix","Xiaomi / Redmi","Oppo","Vivo","iPhone",T("ሌላ","Other")]),model=el("input","","field"),prob=sel(P.map(p=>p[0])),out=el("div");
- model.placeholder=T("ሞዴል","Model");
- const ask=()=>{const p=P[prob.value];out.replaceChildren(el("h2",p[1]));
-  [[T("አዎ","Yes"),p[2]],[T("አይ","No"),p[3]]].forEach(([a,r])=>out.append(btn(a,()=>{out.replaceChildren(el("div",brand.selectedOptions[0].text+" "+model.value+": "+r,"tip"),link(p[4]),btn(T("እንደገና","Again"),ask))})));out.append(" ")};
- prob.onchange=ask;app.append(brand,model,prob,out);ask()}
+ {name:T("አይሞላም","Won't charge"),questions:[
+  [T("በሌላ ጥሩ ቻርጀርና ገመድ ሞክረሃል?","Have you tried another known-good charger and cable?"),T("አዎ","Yes"),T("አይ","No")],
+  [T("የቻርጅ ምልክት ይታያል?","Does the charging icon appear?"),T("አዎ","Yes"),T("አይ","No")],
+  [T("ፖርቱ የላላ ወይም የቆሸሸ ይመስላል?","Does the port look loose or dirty?"),T("አዎ","Yes"),T("አይ","No")]],lesson:0},
+ {name:T("ስክሪን ጥቁር ነው","Black screen"),questions:[
+  [T("ሲደወል ድምፅ ወይም ንዝረት አለ?","Is there sound or vibration when called?"),T("አዎ","Yes"),T("አይ","No")],
+  [T("ስልኩን በቻርጀር ስታገናኝ ምላሽ አለ?","Does it respond when connected to a charger?"),T("አዎ","Yes"),T("አይ","No")],
+  [T("ስክሪኑ ተሰንጥቋል?","Is the screen cracked?"),T("አዎ","Yes"),T("አይ","No")]],lesson:3},
+ {name:T("ይንቀረፈፋል ወይም ዳግም ይነሳል","Slow or restarting"),questions:[
+  [T("ማከማቻው ተሞልቷል?","Is storage nearly full?"),T("አዎ","Yes"),T("አይ","No")],
+  [T("በSafe Mode ችግሩ ይቆማል?","Does the issue stop in Safe Mode?"),T("አዎ","Yes"),T("አይ","No")],
+  [T("ስልኩ ከመጠን በላይ ይሞቃል?","Does the phone get unusually hot?"),T("አዎ","Yes"),T("አይ","No")]],lesson:17},
+ {name:T("ድምፅ የለም","No sound"),questions:[
+  [T("በጆሮ ማዳመጫ ድምፅ ይሰማል?","Can you hear through headphones?"),T("አዎ","Yes"),T("አይ","No")],
+  [T("Bluetooth ተገናኝቷል?","Is Bluetooth connected?"),T("አዎ","Yes"),T("አይ","No")],
+  [T("የድምፅ መክፈቻው ቆሻሻ ይታያል?","Does the speaker grille look dirty?"),T("አዎ","Yes"),T("አይ","No")]],lesson:7}
+ ];
+ const sel=a=>{const x=el("select");a.forEach((v,i)=>{const o=el("option",v);o.value=i;x.append(o)});return x};
+ const brand=sel(["Samsung","Tecno","Infinix","Xiaomi / Redmi","Oppo","Vivo","iPhone",T("ሌላ","Other")]),model=el("input","","field"),prob=sel(P.map(x=>x.name)),out=el("div");
+ model.placeholder=T("የስልክ ሞዴል (አማራጭ)","Phone model (optional)");model.autocomplete="off";
+ const run=()=>{const p=P[+prob.value],answers=[];let step=0;
+  const show=()=>{out.replaceChildren(el("h2",p.questions[step][0]),el("p",T("ጥያቄ","Question")+" "+(step+1)+" / "+p.questions.length));
+   [p.questions[step][1],p.questions[step][2]].forEach((label,idx)=>out.append(btn(label,()=>{answers.push(idx===0);step++;step<p.questions.length?show():result()} ,"wide")))};
+  const result=()=>{out.replaceChildren(el("h2",T("የምርመራ ውጤት","Diagnostic guidance")));
+   const yes=answers.filter(Boolean).length;
+   let msg,action;
+   if(p.lesson===0){msg=yes>=2?T("ቻርጅ ፖርት፣ ባትሪ ወይም የኃይል መንገድ ሊሆን ይችላል።","The charging port, battery or power path may be involved."):T("ቻርጀር/ገመድ ወይም የቻርጅ ሶፍትዌር ችግር ሊሆን ይችላል።","The charger/cable or charging software may be involved.");action=T("በመጀመሪያ ሌላ ቻርጀር ሞክር፤ ፖርቱን በብርሃን ብቻ እይ።","First test another charger and visually inspect the port.")}
+   else if(p.lesson===3){msg=yes>=2?T("ስክሪን ወይም የስክሪን ማገናኛ ሊሆን ይችላል።","The display or its connector may be involved."):T("ባትሪ፣ ሲስተም ወይም ስክሪን ሊሆን ይችላል።","The battery, system or display may be involved.");action=T("ዳታውን ጠብቅ፤ ከመክፈትህ በፊት በባለሙያ አስፈትሽ።","Protect the data and get a professional inspection before opening.")}
+   else if(p.lesson===17){msg=yes>=2?T("ማከማቻ፣ የተጫነ አፕ ወይም ባትሪ ሊሆን ይችላል።","Storage, an installed app or the battery may be involved."):T("የሲስተም ስህተት ወይም ሃርድዌር ሊሆን ይችላል።","A system or hardware issue may be involved.");action=T("ባዶ ማከማቻ ፍጠር፣ Safe Mode ሞክር፣ ዳታ ሳታጠፋ።","Free storage and try Safe Mode without deleting data.")}
+   else{msg=yes>=2?T("ማጉያ፣ መክፈቻ ወይም የድምፅ መንገድ ሊሆን ይችላል።","The speaker, grille or audio path may be involved."):T("የድምፅ ቅንብር፣ Bluetooth ወይም ሶፍትዌር ሊሆን ይችላል።","Volume settings, Bluetooth or software may be involved.");action=T("የድምፅ መጠንና Bluetooth ፈትሽ፤ መክፈቻውን በለስላሳ ብሩሽ አጽዳ።","Check volume and Bluetooth; gently brush the speaker grille.")}
+   out.append(el("div",brand.selectedOptions[0].text+(model.value?" · "+model.value:""),"section-note"),el("div",T("ሊሆን የሚችል ምክንያት፦ ","Possible cause: ")+msg,"tip"),el("p",action),el("p",T("ይህ ግምታዊ መመሪያ ነው፤ የተረጋገጠ የሃርድዌር ምርመራ አይደለም።","This is guidance, not a confirmed hardware diagnosis."))),link(p.lesson),btn(T("እንደገና ጀምር","Start again"),run,"wide")};show()};
+ prob.onchange=run;app.append(brand,model,prob,out);run()}
 function tools(){page(T("የስልክ መሞከሪያዎች","Phone Tests"));
  const out=el("div"),say=t=>out.append(el("p",t)),no=()=>say(T("ይህ ስልክ ወይም ብሮውዘር አይፈቅድም።","Not supported or permission denied."));
  const media=async(c,f)=>{try{const s=await navigator.mediaDevices.getUserMedia(c);if(!out.isConnected){s.getTracks().forEach(t=>t.stop());return}stops.push(()=>s.getTracks().forEach(t=>t.stop()));f(s)}catch(e){no()}};
  const list=[
- [T("🖥 ስክሪን ቀለም","🖥 Screen colors"),()=>{const d=el("div"),c=["red","lime","blue","white","black"];let n=0;d.style.cssText="position:fixed;inset:0;z-index:9;background:red";d.onclick=()=>++n<c.length?d.style.background=c[n]:d.remove();document.body.append(d);stops.push(()=>d.remove())}],
+ [T("🖥 ስክሪን ቀለም","🖥 Screen colors"),()=>{const d=el("div"),c=["red","lime","blue","white","black"];let n=0;d.style.cssText="position:fixed;inset:0;z-index:9;background:red";d.title=T("ለቀጣይ ቀለም ንካ፤ ለመዝጋት መጨረሻ ላይ ንካ።","Tap to cycle colors; tap after the last color to close.");d.onclick=()=>++n<c.length?d.style.background=c[n]:d.remove();document.body.append(d);stops.push(()=>d.remove())}],
  [T("👆 ንክኪ","👆 Touch"),()=>{const g=el("div","","pad");for(let i=0;i<48;i++)g.append(el("i"));const hit=e=>{const x=document.elementFromPoint(e.clientX,e.clientY);if(x&&x.parentNode===g)x.className="hit"};g.onpointerdown=g.onpointermove=hit;say(T("ሁሉንም ሳጥኖች በጣትህ ቀባ።","Paint every box with your finger."));out.append(g)}],
- [T("🔊 ድምፅ ማጉያ","🔊 Speaker"),()=>{const a=new AudioContext(),o=a.createOscillator();o.frequency.value=600;o.connect(a.destination);o.start();o.stop(a.currentTime+2);stops.push(()=>a.close());say(T("ለ2 ሰከንድ ድምፅ መሰማት አለበት።","You should hear a 2-second tone."))}],
+ [T("🔊 ድምፅ ማጉያ","🔊 Speaker"),()=>{const ACtx=window.AudioContext||window.webkitAudioContext;if(!ACtx)return no();const a=new ACtx(),o=a.createOscillator();o.frequency.value=600;o.connect(a.destination);o.start();o.stop(a.currentTime+2);stops.push(()=>a.close());say(T("ለ2 ሰከንድ ድምፅ መሰማት አለበት።","You should hear a 2-second tone."))}],
  [T("🎤 ማይክሮፎን","🎤 Microphone"),()=>media({audio:true},s=>{const a=new AudioContext(),n=a.createAnalyser(),m=el("progress"),d=new Uint8Array(n.fftSize);m.max=60;a.createMediaStreamSource(s).connect(n);const id=setInterval(()=>{n.getByteTimeDomainData(d);m.value=Math.max(...d)-128},100);stops.push(()=>{clearInterval(id);a.close()});say(T("ተናገር፤ መስመሩ መንቀሳቀስ አለበት።","Speak; the bar should move."));out.append(m)})],
  ...[["user",T("🤳 የፊት ካሜራ","🤳 Front camera")],["environment",T("📷 የኋላ ካሜራ","📷 Rear camera")]].map(([f,t])=>[t,()=>media({video:{facingMode:f}},s=>{const v=el("video");v.autoplay=v.muted=v.playsInline=true;v.srcObject=s;out.append(v)})]),
  [T("📳 ንዝረት","📳 Vibration"),()=>{navigator.vibrate&&navigator.vibrate([400,200,400])?say(T("ስልኩ መንዘር አለበት።","The phone should vibrate.")):no()}],
- [T("🔋 ባትሪ","🔋 Battery"),async()=>{if(!navigator.getBattery)return no();const b=await navigator.getBattery();say(Math.round(b.level*100)+"% · "+(b.charging?T("እየሞላ ነው","Charging"):T("እየሞላ አይደለም","Not charging")))}],
+ [T("🔋 ባትሪ","🔋 Battery"),async()=>{if(!navigator.getBattery)return no();try{const b=await navigator.getBattery();say(Math.round(b.level*100)+"% · "+(b.charging?T("እየሞላ ነው","Charging"):T("እየሞላ አይደለም","Not charging")))}catch(e){no()}}],
  [T("ℹ️ ኔትወርክና መሣሪያ","ℹ️ Network & device"),()=>{say((navigator.onLine?"Online":"Offline")+" · "+(navigator.connection?.effectiveType||""));say(T("ስክሪን","Screen")+": "+Math.round(screen.width*devicePixelRatio)+" × "+Math.round(screen.height*devicePixelRatio));say(navigator.userAgent)}]];
  const g=el("div","","grid");list.forEach(([t,f])=>g.append(btn(t,()=>{cleanup();out.replaceChildren();f()},"tile")));app.append(g,out)}
 function profile(){page(T("ፕሮፋይል","Profile"));
