@@ -218,6 +218,32 @@ function tools(){page(T("የስልክ መሞከሪያዎች","Phone Tests"));
  ...[["user",T("🤳 የፊት ካሜራ","🤳 Front camera")],["environment",T("📷 የኋላ ካሜራ","📷 Rear camera")]].map(([f,t])=>[t,()=>media({video:{facingMode:f}},s=>{const v=el("video");v.autoplay=v.muted=v.playsInline=true;v.srcObject=s;out.append(v)})]),
  [T("📳 ንዝረት","📳 Vibration"),()=>{navigator.vibrate&&navigator.vibrate([400,200,400])?say(T("ስልኩ መንዘር አለበት።","The phone should vibrate.")):no()}],
  [T("🔋 ባትሪ","🔋 Battery"),async()=>{if(!navigator.getBattery)return no();try{const b=await navigator.getBattery();say(Math.round(b.level*100)+"% · "+(b.charging?T("እየሞላ ነው","Charging"):T("እየሞላ አይደለም","Not charging")))}catch(e){no()}}],
+ [T("🇰🇷 Samsung Change CSC","🇰🇷 Samsung Change CSC"),()=>{
+  const wrap=el("div","","csc-panel");
+  wrap.append(el("h2",T("Samsung CSC Checker & Guide","Samsung CSC Checker & Guide")));
+  wrap.append(el("p",T("የSamsung ሞዴልህንና CSC ኮድህን አስገባ። ይህ መሣሪያ መረጃና መመሪያ ይሰጣል፤ CSC በቀጥታ አይቀይርም።","Enter your Samsung model and CSC. This tool provides information and guidance; it does not change CSC directly.")));
+  const modelInput=el("input");modelInput.placeholder="Model (e.g. SM-M156B)";
+  const cscInput=el("input");cscInput.placeholder=T("የአሁኑ CSC (ለምሳሌ INS)","Current CSC (e.g. INS)");cscInput.maxLength=3;cscInput.autocapitalize="characters";
+  const target=el("select");target.append(new Option(T("የሚፈልጉት CSC ይምረጡ","Select target CSC"),""));
+  const codes=[["XSG","UAE"],["KSA","Saudi Arabia"],["EGY","Egypt"],["INS","India"],["THL","Thailand"],["XME","Malaysia"],["MID","Iraq"],["EUX","Europe"]];
+  codes.forEach(([c,n])=>target.append(new Option(c+" — "+n,c)));
+  const result=el("div");
+  const check=btn(T("CSC ተስማሚነት ፈትሽ","Check CSC compatibility"),()=>{
+   const model=modelInput.value.trim().toUpperCase(),cur=cscInput.value.trim().toUpperCase(),dest=target.value;
+   result.replaceChildren();
+   if(!/^SM-[A-Z0-9]+$/i.test(model)){result.append(el("p",T("ትክክለኛ Samsung model አስገባ። ምሳሌ፦ SM-M156B","Enter a valid Samsung model, e.g. SM-M156B")));return}
+   if(!/^[A-Z]{3}$/.test(cur)||!dest){result.append(el("p",T("የአሁኑን 3 ፊደል CSC እና የሚፈልጉትን CSC ምረጥ።","Enter the current 3-letter CSC and select a target CSC.")));return}
+   result.append(el("h3",T("የተመረጠ መረጃ","Selection summary")));
+   result.append(el("p","Model: "+model+" · Current CSC: "+cur+" · Target CSC: "+dest));
+   result.append(el("p",T("ማስጠንቀቂያ፦ ይህ የመጨረሻ ተስማሚነት ማረጋገጫ አይደለም። የCSC መገኘት በmodel number፣ firmware binary፣ multi-CSC package እና ክልል ይወሰናል።","Warning: this is not a definitive compatibility check. CSC availability depends on the exact model number, firmware binary, multi-CSC package and region.")));
+   result.append(el("p",T("ከመቀየርህ በፊት ዳታህን backup አድርግ። የተሳሳተ firmware ወይም CSC መጠቀም የዳታ መጥፋት፣ የኔትወርክ ችግር ወይም ስልኩ እንዳይነሳ ሊያደርግ ይችላል።","Back up your data first. An incorrect firmware or CSC can cause data loss, network issues or prevent the phone from booting.")));
+   result.append(el("p",T("በSamsung ስልኮች ላይ CSC በቀጥታ በዚህ website ሊቀየር አይችልም። ትክክለኛውን firmware እና የአገልግሎት ዘዴ ከSamsung ወይም ታማኝ ቴክኒሻን አረጋግጥ።","This website cannot change Samsung CSC directly. Verify the correct firmware and service method with Samsung or a qualified technician.")));
+  },"wide");
+  wrap.append(modelInput,cscInput,target,check,result);
+  wrap.append(el("h3",T("የCSC ምሳሌዎች","Example CSC codes")));
+  codes.forEach(([c,n])=>wrap.append(el("p",c+" — "+n)));
+  out.append(wrap);
+ }],
  [T("ℹ️ ኔትወርክና መሣሪያ","ℹ️ Network & device"),()=>{say((navigator.onLine?"Online":"Offline")+" · "+(navigator.connection?.effectiveType||""));say(T("ስክሪን","Screen")+": "+Math.round(screen.width*devicePixelRatio)+" × "+Math.round(screen.height*devicePixelRatio));say(navigator.userAgent)}]];
  const g=el("div","","grid");list.forEach(([t,f])=>g.append(btn(t,()=>{cleanup();out.replaceChildren();f()},"tile")));app.append(g,out)}
 function profile(){page(T("ፕሮፋይል","Profile"));
